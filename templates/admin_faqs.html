@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Knowledge base · {{ business }}{% endblock %}
+{% block content %}
+<h1>Knowledge base</h1>
+<div class="two-col">
+  <div class="card table-card">
+    <table>
+      <thead><tr><th>Category</th><th>Question &amp; answer</th><th></th></tr></thead>
+      <tbody>
+      {% for f in faqs %}
+        <tr>
+          <td><span class="badge badge-new">{{ f.category }}</span></td>
+          <td><strong>{{ f.question }}</strong><br><span class="muted">{{ f.answer }}</span></td>
+          <td class="nowrap">
+            <a href="{{ url_for('admin_faqs', edit=f.id) }}">Edit</a>
+            <form method="post" action="{{ url_for('admin_delete_faq', faq_id=f.id) }}" class="inline" onsubmit="return confirm('Delete this FAQ?')">
+              <input type="hidden" name="csrf" value="{{ csrf_token }}"><button class="link danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <form method="post" class="card sticky">
+    <h3>{{ 'Edit FAQ' if edit else 'Add FAQ' }}</h3>
+    <input type="hidden" name="csrf" value="{{ csrf_token }}">
+    {% if edit %}<input type="hidden" name="id" value="{{ edit.id }}">{% endif %}
+    <label>Category <input name="category" maxlength="40" value="{{ edit.category if edit else 'General' }}"></label>
+    <label>Question <input name="question" required maxlength="200" value="{{ edit.question if edit else prefill }}"></label>
+    <label>Answer <textarea name="answer" rows="4" required maxlength="1000">{{ edit.answer if edit else '' }}</textarea></label>
+    <label>Extra keywords <input name="keywords" maxlength="200" placeholder="words customers might use" value="{{ edit.keywords if edit else '' }}"></label>
+    <button class="btn">{{ 'Save changes' if edit else 'Add FAQ' }}</button>
+    {% if edit %}<a href="{{ url_for('admin_faqs') }}" class="cancel">Cancel</a>{% endif %}
+  </form>
+</div>
+{% endblock %}

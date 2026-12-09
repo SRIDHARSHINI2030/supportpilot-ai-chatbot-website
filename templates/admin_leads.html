@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Leads · {{ business }}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Leads from the chatbot</h1><a class="btn btn-outline" href="{{ url_for('admin_leads_csv') }}">Export CSV</a></div>
+<div class="card table-card">
+  <table>
+    <thead><tr><th>Name</th><th>Contact</th><th>Message</th><th>Received</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for l in leads %}
+      <tr>
+        <td>{{ l.name }}</td><td>{{ l.contact }}</td><td>{{ l.message }}</td><td class="nowrap">{{ l.created_at[:16].replace('T', ' ') }}</td>
+        <td>
+          <form method="post" action="{{ url_for('admin_lead_status', lead_id=l.id) }}" class="inline">
+            <input type="hidden" name="csrf" value="{{ csrf_token }}">
+            <select name="status" onchange="this.form.submit()">
+              {% for s in ['new', 'contacted', 'closed'] %}<option {% if s == l.status %}selected{% endif %}>{{ s }}</option>{% endfor %}
+            </select>
+          </form>
+        </td>
+      </tr>
+    {% else %}<tr><td colspan="5" class="muted center">No leads yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

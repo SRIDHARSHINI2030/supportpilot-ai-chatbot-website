@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · {{ business }}{% endblock %}
+{% block content %}
+<h1>Chatbot dashboard <small class="muted">last 7 days</small></h1>
+<div class="stats">
+  <div class="stat"><span>Conversations</span><strong>{{ stats.conversations }}</strong></div>
+  <div class="stat"><span>Questions answered by bot</span><strong>{{ stats.answer_rate }}%</strong><small>of {{ stats.questions }} messages</small></div>
+  <div class="stat"><span>New leads</span><strong>{{ stats.new_leads }}</strong><small>waiting for follow-up</small></div>
+  <div class="stat"><span>Mode</span><strong class="mode">{{ 'AI + FAQ' if ai_mode else 'FAQ search' }}</strong><small>{{ 'LLM API connected' if ai_mode else 'set LLM_API_KEY for AI mode' }}</small></div>
+</div>
+
+<div class="two-col">
+  <div class="card">
+    <h3>Recent conversation messages</h3>
+    <div class="transcript">
+      {% for m in recent %}
+        <div class="t-row t-{{ m.role }}">
+          <span class="bubble">{{ m.text }}</span>
+          {% if m.role == 'bot' %}<small class="tag tag-{{ m.source }}">{{ m.source }}{% if m.faq_question %} · {{ m.faq_question }}{% endif %}</small>{% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div>
+    <div class="card">
+      <h3>Questions the bot couldn't answer</h3>
+      <p class="muted small">Turn them into FAQs so the bot learns them.</p>
+      <ul class="plain">
+        {% for u in unanswered %}
+          <li><span>"{{ u.text }}"</span> <a href="{{ url_for('admin_faqs', q=u.text) }}">Add FAQ →</a></li>
+        {% else %}<li class="muted">Nothing yet, nice!</li>{% endfor %}
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Latest leads</h3>
+      <ul class="plain">
+        {% for l in leads %}
+          <li><strong>{{ l.name }}</strong> · {{ l.contact }}<br><small class="muted">{{ l.message }}</small>
+            <span class="badge badge-{{ l.status }}">{{ l.status }}</span></li>
+        {% else %}<li class="muted">No leads yet.</li>{% endfor %}
+      </ul>
+      <a href="{{ url_for('admin_leads') }}">All leads →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
