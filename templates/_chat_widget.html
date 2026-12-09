@@ -1,0 +1,14 @@
+<button class="chat-launcher" id="chat-launcher" aria-label="Open chat">💬</button>
+<section class="chat-panel" id="chat-panel" aria-live="polite" hidden>
+  <header>
+    <div class="avatar">❦</div>
+    <div><strong>{{ business }} Assistant</strong><small>● Online · usually replies instantly{% if ai_mode %} · AI mode{% endif %}</small></div>
+    <button class="chat-close" id="chat-close" aria-label="Close chat">×</button>
+  </header>
+  <div class="chat-log" id="chat-log"></div>
+  <div class="chat-suggestions" id="chat-suggestions"></div>
+  <form class="chat-input" id="chat-form" autocomplete="off">
+    <input id="chat-text" maxlength="500" placeholder="Type your question…" aria-label="Your message">
+    <button aria-label="Send">➤</button>
+  </form>
+</section>

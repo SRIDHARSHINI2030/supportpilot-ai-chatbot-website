@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block main_class %}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-inner">
+    <div>
+      <p class="eyebrow">Cleaning · Plumbing · Electrical · AC</p>
+      <h1>Trusted home services, booked in minutes</h1>
+      <p class="lead">Verified technicians, fixed quotes before work starts and a 30-day warranty on every repair. Questions? Our assistant answers instantly, day or night.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn" data-open-chat>Ask our assistant</a>
+        <a href="#services" class="btn btn-outline">See services</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>Popular questions</h3>
+      <ul class="faq-list">
+        {% for q in popular %}<li><a href="#" data-ask="{{ q }}">{{ q }}</a></li>{% endfor %}
+      </ul>
+      <p class="muted small">Click a question to ask the assistant.</p>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="container">
+  <h2>Services</h2>
+  <div class="grid">
+    <article class="card service"><div class="icon">🧽</div><h3>Home cleaning</h3><p>Regular and deep cleaning with eco-friendly products.</p><strong>from $60</strong></article>
+    <article class="card service"><div class="icon">🚰</div><h3>Plumbing</h3><p>Leaks, taps, drains, toilets and water heaters.</p><strong>visit $40</strong></article>
+    <article class="card service"><div class="icon">💡</div><h3>Electrical</h3><p>Wiring, switches, fans, lights and fault finding.</p><strong>visit $40</strong></article>
+    <article class="card service"><div class="icon">❄️</div><h3>AC service</h3><p>Filter cleaning, coil wash and gas pressure check.</p><strong>$35 per unit</strong></article>
+  </div>
+</section>
+
+<section id="how" class="container">
+  <h2>How it works</h2>
+  <div class="grid steps">
+    <div class="card"><span class="num">1</span><h3>Tell us what you need</h3><p>Chat with the assistant or book online. Get a clear price upfront.</p></div>
+    <div class="card"><span class="num">2</span><h3>We confirm by SMS</h3><p>A verified technician is assigned within 30 minutes.</p></div>
+    <div class="card"><span class="num">3</span><h3>Pay after the job</h3><p>Card, UPI, transfer or cash, only once you're happy.</p></div>
+  </div>
+</section>
+
+{% include "_chat_widget.html" %}
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='chat.js') }}"></script>{% endblock %}
